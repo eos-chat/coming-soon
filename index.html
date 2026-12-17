@@ -109,12 +109,16 @@
           animation:sky-warm-in var(--sunrise) ease-out forwards;
         }
         @keyframes sky-warm-in { to { opacity:1; } }
-        /* horizon line stays fully opaque, only its colour shifts purple -> gold in sync with the sky's warm layer */
+        /* horizon line stays fully opaque, brightening through shades of gold in sync with the sky's warm layer */
         .horizon {
-          fill:#6A2F8E;
+          fill:#4A3629;
           animation:horizon-in var(--sunrise) ease-out forwards;
         }
-        @keyframes horizon-in { to { fill:#F7B588; } }
+        @keyframes horizon-in {
+          0%   { fill:#4A3629; }
+          50%  { fill:#946C52; }
+          100% { fill:#F7B588; }
+        }
         @media (prefers-reduced-motion: reduce) {
           .ring { animation:none; opacity:var(--op); }
           .sun { animation:none; transform:scale(1); }
@@ -131,10 +135,9 @@
         <path class="ring" style="--op:1; --x:6" d="M68 168 A52 52 0 0 1 172 168" stroke="#EC7A5E"/>
         <path class="ring" style="--op:1; --x:6.7" d="M76 168 A44 44 0 0 1 164 168" stroke="#F5915E"/>
         <path class="ring" style="--op:1; --x:8" d="M84 168 A36 36 0 0 1 156 168" stroke="#F9A862"/>
-        <path class="ring" style="--op:1; --x:10" d="M90 168 A30 30 0 0 1 150 168" stroke="url(#sun)"/>
       </g>
-      <path class="sun" d="M98 168 A22 22 0 0 1 142 168 Z" fill="url(#sun)"/>
-      <rect class="horizon" x="0" y="167" width="240" height="2.2"/>
+      <path class="sun" d="M96 169 A24 24 0 0 1 144 169 Z" fill="url(#sun)"/>
+      <rect class="horizon" x="0" y="168.5" width="240" height="2.2"/>
     </svg>
   </div>
   <main class="card">
