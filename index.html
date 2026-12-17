@@ -109,18 +109,17 @@
           animation:sky-warm-in var(--sunrise) ease-out forwards;
         }
         @keyframes sky-warm-in { to { opacity:1; } }
-        /* horizon line fades into gold in sync with the sky's warm layer (same duration + easing) */
+        /* horizon line stays fully opaque, only its colour shifts purple -> gold in sync with the sky's warm layer */
         .horizon {
-          fill:#F7B588;
-          opacity:0;
+          fill:#6A2F8E;
           animation:horizon-in var(--sunrise) ease-out forwards;
         }
-        @keyframes horizon-in { to { opacity:.9; } }
+        @keyframes horizon-in { to { fill:#F7B588; } }
         @media (prefers-reduced-motion: reduce) {
           .ring { animation:none; opacity:var(--op); }
           .sun { animation:none; transform:scale(1); }
           .sky-warm { animation:none; opacity:1; }
-          .horizon { animation:none; opacity:.9; }
+          .horizon { animation:none; fill:#F7B588; }
         }
       </style>
       <g fill="none" stroke-linecap="round" stroke-width="2.6">
