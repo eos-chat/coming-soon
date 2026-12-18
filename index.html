@@ -47,21 +47,33 @@
   }
   /* respect users who prefer no motion */
   @media (prefers-reduced-motion: reduce) {
-    .card, .tag, .soon { animation:none; opacity:1; }
+    .card, .card-nav, .tag, .soon { animation:none; opacity:1; }
   }
+  /* 1st: the nav header, alongside the Eos title */
+  .card-nav { display:flex; justify-content:space-between; align-items:center;
+          margin-bottom:20px; font-size:clamp(13px,2.4vw,15px);
+          text-shadow:0 1px 12px rgba(0,0,0,.5);
+          animation:line-in 3.1s ease-out calc(var(--card-delay) + 0.5s) backwards; }
+  .nav-sep { opacity:.5; }
   .eos  { margin:0; font-size:clamp(46px,13vw,104px); font-weight:800; letter-spacing:3px;
           text-shadow:0 2px 26px rgba(0,0,0,.45);
           animation:line-in 3.1s ease-out calc(var(--card-delay) + 0.5s) backwards; }
   /* 2nd: the therapy line (card + Eos finish) */
-  .tag  { margin:16px auto 0; max-width:34ch; font-size:clamp(13px,3.2vw,15px); opacity:.9;
+  .tag  { margin:16px auto 0; max-width:34ch; font-size:clamp(15px,3.4vw,17px); opacity:.9;
           text-shadow:0 1px 12px rgba(0,0,0,.5);
           animation:line-in 3.5s ease-out calc(var(--card-delay) + 0.7s) backwards; }
   /* 3rd: Coming Soon, last */
   .soon { margin-top:8px; font-size:clamp(18px,4.5vw,28px); font-weight:900; color:var(--gold);
           text-shadow:0 2px 18px rgba(0,0,0,.5);
           animation:line-in1 4.0s ease-out calc(var(--card-delay) + 1.2s) backwards; }
-  .charter-link { color:inherit; text-decoration:none; }
-  .charter-link:hover { font-weight:bold; }
+  .nav-link { color:inherit; text-decoration:none; }
+  .nav-link span { display:inline-block; }
+  .nav-link:hover span { animation:letter-wave .5s ease; animation-delay:calc(var(--i) * 0.03s); }
+  @keyframes letter-wave {
+    0%, 100% { transform:translateY(0); }
+    50% { transform:translateY(-4px); }
+  }
+  footer.trademark { position:fixed; bottom:12px; left:0; right:0; text-align:center; font-size:12px; opacity:.6; letter-spacing:.3px; }
 </style>
 </head>
 <body>
@@ -143,11 +155,18 @@
     </svg>
   </div>
   <main class="card">
+    <nav class="card-nav">
+      <a href="charter.html" class="nav-link"><span style="--i:0">O</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">&nbsp;</span><span style="--i:4">C</span><span style="--i:5">h</span><span style="--i:6">a</span><span style="--i:7">r</span><span style="--i:8">t</span><span style="--i:9">e</span><span style="--i:10">r</span></a>
+      <span class="nav-sep">|</span>
+      <a href="vision.html" class="nav-link"><span style="--i:0">O</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">&nbsp;</span><span style="--i:4">V</span><span style="--i:5">i</span><span style="--i:6">s</span><span style="--i:7">i</span><span style="--i:8">o</span><span style="--i:9">n</span></a>
+      <span class="nav-sep">|</span>
+      <a href="contact-us.html" class="nav-link"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">U</span><span style="--i:9">s</span></a>
+    </nav>
     <h1 class="eos">Eos</h1>
     <p class="tag"><i>Ἠώς</i> (ēṓs) — Dawn</p>
     <p class="tag"><b>Accelerate Your Clinical Research</b></p>
-    <p class="tag"><a href="charter.html" class="charter-link">Charter</a></p>
     <div class="soon" style="font-size: 65px;">Coming Soon! 🐣</div>
   </main>
+  <footer class="trademark">&copy; 2026 Eos. All rights reserved.</footer>
 </body>
 </html>
